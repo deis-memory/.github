@@ -1,0 +1,26 @@
+name: "Add issue to project board"
+
+# Reusable workflow. Each deis-memory repository calls this from a small
+# caller workflow, so the logic lives in one place.
+
+on:
+  workflow_call:
+    secrets:
+      DEIS_PROJECT_TOKEN:
+        description: "Fine-grained PAT with read and write access to organization projects"
+        required: true
+    inputs:
+      projectnum:
+        required: true
+        type: string
+        description: "Number in the URL of the organization project to add to"
+
+jobs:
+  add-to-project:
+    name: "Add issue to project"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/add-to-project@v2.0.1
+        with:
+          project-url: https://github.com/orgs/deis-memory/projects/${{ inputs.projectnum }}
+          github-token: ${{ secrets.DEIS_PROJECT_TOKEN }}
